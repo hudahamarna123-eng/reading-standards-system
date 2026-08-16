@@ -7,8 +7,10 @@ import { Redis } from '@upstash/redis';
 const RECORDS_KEY = 'reading_assessments';
 
 export default async function handler(req, res) {
-  const url = process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+  // Vercel قد يضبط أسماء متغيرات مختلفة حسب طريقة الربط (تكامل قديم أو جديد)
+  // لذلك نتحقق من كل الأسماء المحتملة لضمان عمل الاتصال دائماً.
+  const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
+  const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
 
   if (!url || !token) {
     return res.status(500).json({
